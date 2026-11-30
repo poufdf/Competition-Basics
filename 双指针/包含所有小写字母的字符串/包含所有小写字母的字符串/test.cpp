@@ -1,5 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-https ://ac.nowcoder.com/acm/problem/18386
+//https ://ac.nowcoder.com/acm/problem/18386
 #include<iostream>
 
 using namespace std;
