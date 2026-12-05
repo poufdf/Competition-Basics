@@ -50,14 +50,23 @@ int main()
                 cout << 0 << '\n';
                 continue;
             }
-            else if (x < v[0])
-            {
-                retleft = 0;
-            }
-            else //x值的大小在区间内，但x不存在于区间,比如[1,5,7,9],x == 3
+            else
             {
                 retleft = left;
             }
+            //if (x > v[v.size() - 1])
+            //{
+            //    cout << 0 << '\n';
+            //    continue;
+            //}
+            //else if (x < v[0])
+            //{
+            //    retleft = 0;
+            //}
+            //else //x值的大小在区间内，但x不存在于区间,比如[1,5,7,9],x == 3
+            //{
+            //    retleft = left;
+            //}
 
         }
         else
@@ -81,11 +90,7 @@ int main()
         }
         if (v[right] != y)
         {
-            if (y > v[v.size() - 1])
-            {
-                retright = v.size() - 1;
-            }
-            else if (y < v[0])
+            if (y < v[0])
             {
                 cout << 0 << '\n';
                 continue;
@@ -94,6 +99,19 @@ int main()
             {
                 retright = right;
             }
+            //if (y > v[v.size() - 1])
+            //{
+            //    retright = v.size() - 1;
+            //}
+            //else if (y < v[0])
+            //{
+            //    cout << 0 << '\n';
+            //    continue;
+            //}
+            //else
+            //{
+            //    retright = right;
+            //}
         }
         else
         {
