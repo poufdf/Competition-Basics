@@ -1,4 +1,16 @@
 #define _CRT_SECURE_NO_WARNINGS
+
+//使用lower_bound和upper_bound
+
+
+
+
+
+
+
+
+
+
 #include<iostream>
 #include<vector>
 #include<algorithm>
@@ -83,47 +95,47 @@ int main()
 
 
 
-#include<iostream>
-#include<algorithm>
-#include<vector>
-
-using namespace std;
-
-//利用双指针解决
-int main()
-{	
-	ios::sync_with_stdio(false);
-	cin.tie(0);
-	int n, c;
-	cin >> n >> c;
-	vector<int> v(n);
-	for (int i = 0; i < n; i++)
-	{
-		cin >> v[i];
-	}
-	//排序后找符合条件的区间
-	sort(v.begin(), v.end());
-	int left = 0;
-	int right = 0;
-	long long count = 0;
-	for (int i = 0; i < n; i++)
-	{
-		//找第一个v[left] - v[i] >= c的位置
-		while (left < n && v[left] - v[i] < c)
-		{
-			left++;
-		}
-		//找第一个v[right] - v[i] > c的位置
-		while (right < n && v[right] - v[i] <= c)
-		{
-			right++;
-		}
-		//左闭右开，相减刚好为符合条件的个数
-		count += (right - left);
-	}
-	cout << count;
-	return 0;
-}
+//#include<iostream>
+//#include<algorithm>
+//#include<vector>
+//
+//using namespace std;
+//
+////利用双指针解决
+//int main()
+//{	
+//	ios::sync_with_stdio(false);
+//	cin.tie(0);
+//	int n, c;
+//	cin >> n >> c;
+//	vector<int> v(n);
+//	for (int i = 0; i < n; i++)
+//	{
+//		cin >> v[i];
+//	}
+//	//排序后找符合条件的区间
+//	sort(v.begin(), v.end());
+//	int left = 0;
+//	int right = 0;
+//	long long count = 0;
+//	for (int i = 0; i < n; i++)
+//	{
+//		//找第一个v[left] - v[i] >= c的位置
+//		while (left < n && v[left] - v[i] < c)
+//		{
+//			left++;
+//		}
+//		//找第一个v[right] - v[i] > c的位置
+//		while (right < n && v[right] - v[i] <= c)
+//		{
+//			right++;
+//		}
+//		//左闭右开，相减刚好为符合条件的个数
+//		count += (right - left);
+//	}
+//	cout << count;
+//	return 0;
+//}
 
 
 
