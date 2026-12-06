@@ -1,5 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-
+//https://www.luogu.com.cn/problem/P1678#submit
 //数组下标从1开始
 #include<iostream>
 #include<vector>
