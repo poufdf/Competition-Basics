@@ -1,27 +1,14 @@
 #define _CRT_SECURE_NO_WARNINGS
-
-//使用lower_bound和upper_bound
-
-
-
-
-
-
-
-
-
+//https://www.luogu.com.cn/problem/P1102
 
 #include<iostream>
 #include<vector>
 #include<algorithm>
 
 using namespace std;
-
-//使用二分算法
+//使用lower_bound和upper_bound 
 int main()
 {
-	ios::sync_with_stdio(false);
-	cin.tie(0);
 	int n, c;
 	cin >> n >> c;
 	vector<int> v(n);
@@ -30,69 +17,86 @@ int main()
 		cin >> v[i];
 	}
 	sort(v.begin(), v.end());
-	int left = 0;
-	int right = 0;
 	long long count = 0;
-	int retleft = 0;
-	int retright = 0;
 	for (int i = 0; i < n; i++)
 	{
-		left = i;
-		right = n - 1;
-		while (left < right)
-		{
-			int mid = (right + left) / 2;
-			if (v[mid] - v[i] >= c)
-			{
-				right = mid;
-			}
-			else
-			{
-				left = mid + 1;
-			}
-		}
-		//更新结束时一定要判断当前位置上的值是否合法
-		if (v[left] - v[i] != c)
-		{
-			continue;
-		}
-		else
-		{
-			 retleft = left;
-		}
-		left = i;
-		right = n - 1;
-		while (left < right)
-		{
-			int mid = (right + left + 1) / 2;
-			if (v[mid] - v[i] <= c)
-			{
-				left = mid;
-			}
-			else
-			{
-				right = mid - 1;
-			}
-		}
-		 retright = right;
-		count += (retright - retleft + 1);
-
+		count += (upper_bound(v.begin(), v.end(), v[i] + c) - lower_bound(v.begin(), v.end(), v[i] + c));
 	}
 	cout << count;
 	return 0;
 }
+ 
 
-
-
-
-
-
-
-
-
-
-
-
+//#include<iostream>
+//#include<vector>
+//#include<algorithm>
+//
+//using namespace std;
+//
+////使用二分算法
+//int main()
+//{
+//	ios::sync_with_stdio(false);
+//	cin.tie(0);
+//	int n, c;
+//	cin >> n >> c;
+//	vector<int> v(n);
+//	for (int i = 0; i < n; i++)
+//	{
+//		cin >> v[i];
+//	}
+//	sort(v.begin(), v.end());
+//	int left = 0;
+//	int right = 0;
+//	long long count = 0;
+//	int retleft = 0;
+//	int retright = 0;
+//	for (int i = 0; i < n; i++)
+//	{
+//		left = i;
+//		right = n - 1;
+//		while (left < right)
+//		{
+//			int mid = (right + left) / 2;
+//			if (v[mid] - v[i] >= c)
+//			{
+//				right = mid;
+//			}
+//			else
+//			{
+//				left = mid + 1;
+//			}
+//		}
+//		//更新结束时一定要判断当前位置上的值是否合法
+//		if (v[left] - v[i] != c)
+//		{
+//			continue;
+//		}
+//		else
+//		{
+//			 retleft = left;
+//		}
+//		left = i;
+//		right = n - 1;
+//		while (left < right)
+//		{
+//			int mid = (right + left + 1) / 2;
+//			if (v[mid] - v[i] <= c)
+//			{
+//				left = mid;
+//			}
+//			else
+//			{
+//				right = mid - 1;
+//			}
+//		}
+//		 retright = right;
+//		count += (retright - retleft + 1);
+//
+//	}
+//	cout << count;
+//	return 0;
+//}
 
 
 //#include<iostream>
@@ -136,8 +140,6 @@ int main()
 //	cout << count;
 //	return 0;
 //}
-
-
 
 
 //第一次写的错误版本
