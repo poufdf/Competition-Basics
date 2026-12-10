@@ -5,9 +5,9 @@
 #include<algorithm>
 using namespace std;
 
-int countk(vector<int> v,int mid)
+long long countk(vector<int>& v,int mid)
 {
-	int ret = 0;
+	long long ret = 0;
 	for (int i = 0; i < v.size(); i++)
 	{
 		ret += (v[i] / mid);
