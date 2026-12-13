@@ -2,7 +2,6 @@
 //https://ac.nowcoder.com/acm/problem/207040
 
 #include<iostream>
-
 using namespace std;
 const int N = 1e5 + 10;
 int a[N];
